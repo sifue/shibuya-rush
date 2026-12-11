@@ -1,3 +1,4 @@
+import {createFriendChat} from './friend-chat.js';
 import * as T from './vendor/three.js';
 import {buildStreet} from './scenery.js';
 import {pedestrians} from './people.js';
@@ -67,13 +68,14 @@ function initialize(){
   const statue=streets.landmarks.hachiko;
   const nearRoad=(x,z)=>streets.walkable(x,z)&&Math.hypot(x-statue[0],z-statue[1])>1;
   const say=(speaker,text)=>notify('speech',{speaker,text});
+  const friendChat=createFriendChat(city,streets,prizes.items,say);
   function start(){
     mode.active=true;mode.paused=false;mode.ended=false;mode.falling=false;mode.map=false;mapCanvas.classList.remove('expanded');
-    Object.assign(state,{hp:100,time:0,score:0,souvenirScore:0,boost:0,cooldown:0,inv:1.7,moved:0,combo:0,comboTTL:0,walkPhase:0,runBounce:0,impact:0,foot:0,next:11,hazard:0,beat:0,chatter:8,safeX:sx,safeZ:sz,atCrossing:false,stagger:0,knockX:0,knockZ:0,hitTime:0,boundaryHint:0});
-    Object.assign(p,{x:sx,z:sz,yaw:initialYaw,pitch:.12});clearKeys();damageOverlay=0;
+    Object.assign(state,{hp:100,time:0,score:0,souvenirScore:0,boost:0,cooldown:0,inv:1.7,moved:0,combo:0,comboTTL:0,walkPhase:0,runBounce:0,impact:0,foot:0,next:11,hazard:0,beat:0,safeX:sx,safeZ:sz,atCrossing:false,stagger:0,knockX:0,knockZ:0,hitTime:0,boundaryHint:0});
+    Object.assign(p,{x:sx,z:sz,yaw:initialYaw,pitch:.12});clearKeys();damageOverlay=0;camera.fov=69;
     actors.reset();traffic.reset();prizes.reset();
     try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});}catch{}
-    tell('歩道を進み、横断歩道で通りを渡ろう',4);say('友達','映画館の前で待ってるね！');emitHUD();prev=performance.now();frame=0;
+    tell('歩道を進み、横断歩道で通りを渡ろう',4);friendChat.reset();emitHUD();prev=performance.now();frame=0;
   }
   function pause(){mode.paused=true;clearKeys();if(document.pointerLockElement===world)document.exitPointerLock?.();}
   function resume(){if(mode.ended)return;mode.paused=false;prev=performance.now();}
@@ -91,7 +93,7 @@ function initialize(){
     else{sound(180,.4,'triangle',.06,.36);}
     emitHUD();notify('finish',{win,time:Math.round(state.time*1000)/1000,score:state.score,reason,bonus,timedOut:!win&&state.time>=limit});
   }
-  window.Game={start,pause,resume,dash,map:toggleMap,mute(value){mode.mute=typeof value==='boolean'?value:!mode.mute;return mode.mute;}};
+  window.Game={start,pause,resume,dash,map:toggleMap,setSteadyCamera(value){mode.steadyCamera=value;},mute(value){mode.mute=typeof value==='boolean'?value:!mode.mute;return mode.mute;}};
   const aim=(dx,dy,rate)=>{p.yaw-=dx*rate;p.pitch=clamp(p.pitch-dy*rate,-.65,.65);};
   let look=null,lookX=0,lookY=0,stickId=null,ox=0,oy=0;
   world.style.touchAction='none';
@@ -129,7 +131,6 @@ function initialize(){
     vape:['通行人','あ、ごめんなさい、煙が……','煙から離れよう'],
     catch:['呼び込み','ねえ、ちょっとだけ！','回り込まれる前に横へ']
   };
-  const chatter=[['観光客','あの交差点、すごい人！'],['高校生','ねえ、あのお店寄らない？'],['通行人','信号、もうすぐ変わるよ'],['旅行中のふたり','人が多いね。手、つなごうか'],['会社員','すみません、通ります！']];
   function encounter(){
     const types=['tissue','bump','vape','catch'],type=types[state.hazard%4];
     const fx=Math.sin(p.yaw),fz=Math.cos(p.yaw);
@@ -145,6 +146,7 @@ function initialize(){
         if(!clear)continue;
         const actor=actors.spawn(type,x,z,p.yaw,0);
         actor.target=[p.x+fx*2,p.z+fz*2];state.hazard++;
+        friendChat.encounter(type,x,z,state.time,()=>!actor.away && !actor.announced && actors.specials.includes(actor));
         tell('前方に赤い通行人。進路を選ぼう',2);
         return true;
       }
@@ -160,11 +162,6 @@ function initialize(){
     damageOverlay=Math.max(0,damageOverlay-dt);state.impact=Math.max(0,state.impact-dt);
     if(state.time>=limit)return finish(false,'上映時間に間に合わなかった……');
     const remain=limit-state.time;
-    if(state.time>=state.chatter){
-      const nearby=actors.crowd.some(a=>(a.x-p.x)**2+(a.z-p.z)**2<16);
-      if(nearby)say(...chatter[Math.floor(Math.random()*chatter.length)]);
-      state.chatter=state.time+10+Math.random()*8;
-    }
     if(remain<26 && Math.floor(remain)!==state.beat){state.beat=Math.floor(remain);sound(remain<10?920:450,.07,'square',.014);}
     let forward=joy.y+Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
     let side=joy.x+Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
@@ -244,9 +241,11 @@ function initialize(){
     state.boost=Math.max(0,state.boost-dt);
     const prize=prizes.collect(p.x,p.z);
     if(prize){
+      friendChat.pickup(prize,state.time);
       state.score+=prize.points;state.souvenirScore+=prize.points;notify('pickup',{name:prize.name,points:prize.points});
       sound(680,.12,'triangle',.045,1.3);sound(990,.21,'sine',.04,1.2,.1);emitHUD();
     }
+    friendChat.tick({now:state.time,remaining:remain,x:p.x,z:p.z,hp:state.hp});
     if(Math.hypot(p.x-gx,p.z-gz)<arrivalRadius)return finish(true,'待ち合わせに間に合った！');
   }
   const mapCtx=mapCanvas.getContext('2d');
@@ -257,8 +256,8 @@ function initialize(){
     const ctx=mapBase.getContext('2d');
     ctx.setTransform(mapRes,0,0,mapRes,-mapOrigin[0]*mapRes,-mapOrigin[1]*mapRes);
     function ring(poly){poly.forEach(([x,z],i)=>i?ctx.lineTo(x,z):ctx.moveTo(x,z));ctx.closePath();}
-    for(const kind of ['road','plaza','sidewalk','alley','seibuRoad','seibuWalk']){
-      ctx.fillStyle={road:'#91816c',sidewalk:'#686d59',plaza:'#827861',alley:'#b68577',seibuRoad:'#91816c',seibuWalk:'#686d59'}[kind];
+    for(const kind of ['road','plaza','sidewalk','alley','seihoRoad','seihoWalk']){
+      ctx.fillStyle={road:'#91816c',sidewalk:'#686d59',plaza:'#827861',alley:'#b68577',seihoRoad:'#91816c',seihoWalk:'#686d59'}[kind];
       for(const area of streets.surfaces){if((area.renderKind||area.kind)!==kind)continue;ctx.beginPath();ring(area.poly);for(const hole of area.holes||[])ring(hole);ctx.fill('evenodd');}
     }
     ctx.fillStyle='#504944';ctx.strokeStyle='#6b5c4f';ctx.lineWidth=.43;
@@ -292,7 +291,7 @@ function initialize(){
       c.beginPath();c.moveTo(X(a[0]),Y(a[1]));c.lineTo(X(b[0]),Y(b[1]));c.strokeStyle=pop>.36?'#f28b70':pop>.25?'#dbbd78':'#7bb7a3';c.lineWidth=Math.max(2.4,e.w*scale*.55);c.stroke();
     }
     if(mode.map){
-      const labels=[['ハチ公像',streets.landmarks.hachiko],['センター街',city.nodes[city.centerRoute[5]]],['西武連絡橋下',city.nodes[city.underpassRoute[3]]],['QFRONT',streets.landmarks.qfront],['公園通り',city.nodes[city.goal]]];
+      const labels=[['ハチ公像',streets.landmarks.hachiko],['センター街',city.nodes[city.centerRoute[5]]],['西歩連絡橋下',city.nodes[city.underpassRoute[3]]],['QFLOOR',streets.landmarks.qfloor],['公園通り',city.nodes[city.goal]]];
       c.font='bold '+(w>230?12:10)+'px sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#19262a';c.fillStyle='#efe7d5';
       for(const [name,[x,z]] of labels){
         const xx=clamp(X(x),26,w-26),yy=clamp(Y(z)-9,15,h-7);c.strokeText(name,xx,yy);c.fillText(name,xx,yy);
@@ -325,13 +324,14 @@ function initialize(){
         }else update(step,elapsed/steps);
       }
     }else if(!mode.ended){traffic.update(dt*.65);actors.update(dt*.65,p.x,p.z);}
-    const boost=state.boost>0,bob=mode.active&&!motion?.matches?(state.runBounce||0)*(boost?.73:1):0;
+    const steadyCamera=mode.steadyCamera || motion?.matches;
+    const boost=state.boost>0,bob=mode.active&&!steadyCamera?(state.runBounce||0)*(boost?.73:1):0;
     const gait=state.walkPhase||0, walk=Math.sin(gait*2)*.052*bob, sway=Math.cos(gait)*.031*bob;
-    const recoil=motion?.matches?0:(state.impact||0)/.32;
-    camera.fov+=( (boost&&!motion?.matches?86:69)-camera.fov)*Math.min(1,dt*13);camera.updateProjectionMatrix();
-    const fall=mode.falling?1-(state.fall||0)/.48:0;
+    const recoil=steadyCamera?0:(state.impact||0)/.32;
+    camera.fov+=( (boost&&!steadyCamera?86:69)-camera.fov)*Math.min(1,dt*13);camera.updateProjectionMatrix();
+    const fall=mode.falling&&!steadyCamera?1-(state.fall||0)/.48:0;
     camera.position.set(p.x+Math.cos(p.yaw)*sway,streets.heightAt(p.x,p.z)+1.15+walk-fall*.74,p.z-Math.sin(p.yaw)*sway);
-    camera.rotation.order='YXZ';camera.rotation.set(p.pitch-fall*.4+Math.sin(gait*2)*.011*bob+recoil*.045,Math.PI+p.yaw,Math.cos(gait)*.016*bob+fall*.29+(damageOverlay>.18?Math.sin(now*.03)*damageOverlay*.04:0),'YXZ');
+    camera.rotation.order='YXZ';camera.rotation.set(p.pitch-fall*.4+Math.sin(gait*2)*.011*bob+recoil*.045,Math.PI+p.yaw,Math.cos(gait)*.016*bob+fall*.29+(!steadyCamera&&damageOverlay>.18?Math.sin(now*.03)*damageOverlay*.04:0),'YXZ');
     const visibleActors=[...actors.crowd,...actors.specials];
     if(lite)renderer.setActors(visibleActors);
     else{

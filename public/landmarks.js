@@ -32,30 +32,30 @@
   const plain=paint(({rect,glass})=>{glass(0,0,W,H,11,10);rect(0,0,W,9,'#c8d3d7')});
   const qArt=paint(({rect,glass,text,poster,shop})=>{
     glass(0,0,W,H,20,13);for(let i=0;i<17;i++)rect(5+i*31,0,2,H,'#c9d2d0');
-    rect(0,12,W,6,'#445763');text('Q F R O N T',270,58,41,'#24394a',322,900);
-    rect(77,102,370,218,'#313a55');poster(81,107,362,205,"Q's EYE",['#382651','#fb5e55','#fff3ac']);
-    glass(7,328,498,71,17,3);rect(0,407,W,30,'#e1e6df');text('S H I B U Y A   T S U T A Y A',254,431,21,'#283843',466);
-    shop(444,'SHIBUYA  IP  SQUARE');
-    rect(320,445,188,21,'#216345');text('STARBUCKS',413,461,16,'#fff',173);
+    rect(0,12,W,6,'#445763');text('Q F L O O R',270,58,41,'#24394a',322,900);
+    rect(77,102,370,218,'#313a55');poster(81,107,362,205,"Q's VIEW",['#382651','#fb5e55','#fff3ac']);
+    glass(7,328,498,71,17,3);rect(0,407,W,30,'#e1e6df');text('S H I B U Y A   T S U T O R A',254,431,21,'#283843',466);
+    shop(444,'SHIBUYA  POP  SQUARE');
+    rect(320,445,188,21,'#216345');text('STARBEANS',413,461,16,'#fff',173);
   });
-  const magnet=paint(({rect,glass,text,poster,shop})=>{
+  const magnex=paint(({rect,glass,text,poster,shop})=>{
     rect(0,0,W,H,'#273643');glass(0,4,W,410,15,11,'#394256');
     poster(32,66,236,207,'TOKYO', ['#30265a','#f04768','#fff4ab']);rect(20,70,9,210,'#dbd0bc');
-    rect(286,39,195,210,'#172432');text('MAG',381,148,72,'#fbf6e8',159);text('NET',381,215,72,'#fbf6e8',155);
+    rect(286,39,195,210,'#172432');text('MAG',381,148,72,'#fbf6e8',159);text('NEX',381,215,72,'#fbf6e8',155);
     poster(36,281,225,103,'LIVE!', ['#b71948','#ed5e35','#fff5cd']);
     rect(268,276,205,95,'#f1f1e9');text('渋谷',371,341,50,'#27323f',135);
-    rect(0,395,W,32,'#222c3c');text('MAGNET  by  SHIBUYA109',257,419,23,'#fff',480);shop(430,'MAGNET   •   SHIBUYA');
-    rect(18,453,172,22,'#cd2949');text('POP MART',104,470,19,'#fff',155);
-    rect(306,453,186,22,'#f0839f');text('Sanrio',399,470,20,'#fff',161);
+    rect(0,395,W,32,'#222c3c');text('MAGNEX  by  SHIBUYA108',257,419,23,'#fff',480);shop(430,'MAGNEX   •   SHIBUYA');
+    rect(18,453,172,22,'#cd2949');text('POP MARCHÉ',104,470,19,'#fff',155);
+    rect(306,453,186,22,'#f0839f');text('Saniro',399,470,20,'#fff',161);
   });
-  const magnetSide=paint(({rect,glass,text})=>{rect(0,0,W,H,'#eee9df');for(let y=41;y<350;y+=84){glass(0,y,W,20,15,1,'#465364');rect(0,y+20,W,5,'#adb6bc')}glass(0,364,W,148,11,3);text('MAGNET',273,345,38,'#404a54',225)});
-  const mall=paint(({rect,glass,shop})=>{rect(0,0,W,H,'#c7c7c5');for(let y=15;y<400;y+=58){rect(0,y,W,3,'#94999e');glass(0,y+9,W,12,13,1)}shop(427,'SHIBUYA 109')});
-  const cylinder=paint(({rect,gr,text,poster,shop})=>{gr(0,0,W,H,['#aeb9c4','#e0e5e5','#8e9aaa']);for(let y=6;y<425;y+=26)rect(0,y,W,1,'#8796a6');for(let x=15;x<W;x+=34)rect(x,0,1,417,'#a6b1b8');text('109',256,89,96,'#ed2671',284,950);text('S H I B U Y A',256,115,22,'#44445b',205);poster(73,149,366,196,'NEW WAVE',['#241b53','#f47a3b','#fef1b4']);rect(164,372,184,7,'#777e8f');shop(449,'SHIBUYA 109')});
+  const magnexSide=paint(({rect,glass,text})=>{rect(0,0,W,H,'#eee9df');for(let y=41;y<350;y+=84){glass(0,y,W,20,15,1,'#465364');rect(0,y+20,W,5,'#adb6bc')}glass(0,364,W,148,11,3);text('MAGNEX',273,345,38,'#404a54',225)});
+  const mall=paint(({rect,glass,shop})=>{rect(0,0,W,H,'#c7c7c5');for(let y=15;y<400;y+=58){rect(0,y,W,3,'#94999e');glass(0,y+9,W,12,13,1)}shop(427,'SHIBUYA 108')});
+  const cylinder=paint(({rect,gr,text,poster,shop})=>{gr(0,0,W,H,['#aeb9c4','#e0e5e5','#8e9aaa']);for(let y=6;y<425;y+=26)rect(0,y,W,1,'#8796a6');for(let x=15;x<W;x+=34)rect(x,0,1,417,'#a6b1b8');text('108',256,89,96,'#ed2671',284,950);text('S H I B U Y A',256,115,22,'#44445b',205);poster(73,149,366,196,'NEW WAVE',['#241b53','#f47a3b','#fef1b4']);rect(164,372,184,7,'#777e8f');shop(449,'SHIBUYA 108')});
   const department=(letter,sign)=>paint(({rect,poly,glass,text,shop})=>{
     rect(0,0,W,H,'#c3c1b7');
     for(let f=0;f<7;f++) for(let k=0;k<11;k++){const x=k*47,y=8+55*f;rect(x+6,y+5,36,46,'#73818a');rect(x+9,y+9,29,39,'#56626a');rect(x+9,y+9,24,25,'#9dadad');poly([[x,y+1],[x+8,y+4],[x+6,y+50],[x+1,y+54]],'#e2e0cf');poly([[x+7,y],[x+48,y],[x+44,y+7],[x+7,y+9]],'#f1edde');rect(x+35,y+9,3,38,'#78838b')}
     rect(0,392,W,14,'#626871');rect(0,405,W,12,'#e6e0d3');
-    if(sign){rect(103,367,306,43,'#dfdace');text('旧 西武渋谷店',241,398,27,'#3d5572',227);text(letter,373,397,25,'#87663d',28)}
+    if(sign){rect(103,367,306,43,'#dfdace');text('旧 西歩渋谷店',241,398,27,'#3d5572',227);text(letter,373,397,25,'#87663d',28)}
     rect(5,423,502,89,'#6c6d6b');
     for(let y=426;y<512;y+=6)rect(5,y,502,1.5,'#555658');
     for(let i=0;i<6;i++)rect(i*100,417,9,96,'#c2bdaf');
@@ -66,20 +66,20 @@
     rect(39,112,434,147,'#191c25');poster(51,121,410,111,'MUSIC IN TOWN',['#33426c','#e3b5da','#ffeed7']);text('VISION',256,253,14,'#f7eeee');rect(0,347,512,160,'#275643');
     for(let i=0;i<1700;i++){const x=(i*313)%521,y=350+(i*59%160);circle(x,y,2+i%6,['#52794b','#638548','#2c513f','#698b52'][i%4])}
     for(let j=0;j<3;j++){let x=89+j*167;rect(x-42,476,84,43,'#273b38');circle(x,476,42,'#273b38');rect(x-28,478,56,36,'#4a6766')}
-    text('M O D I',256,413,52,'#f6f2e1',339);
-    rect(118,423,276,23,'#222746');text('HMV & BOOKS',256,440,17,'#fff',250);
+    text('M O D Y',256,413,52,'#f6f2e1',339);
+    rect(118,423,276,23,'#222746');text('HMW & BOOKS',256,440,17,'#fff',250);
   });
-  const modiCrown=paint(({gr,text,rect})=>{gr(0,0,W,H,['#a6a8a3','#f0e7d8','#cecabf']);rect(67,43,378,22,'#474d4f');text('M O D I',256,300,113,'#3b4343',408);text('OIOI GROUP',256,381,40,'#394349',265)});
-  const humax=paint(({rect,poly,circle,gr,text,glass,poster})=>{
+  const modiCrown=paint(({gr,text,rect})=>{gr(0,0,W,H,['#a6a8a3','#f0e7d8','#cecabf']);rect(67,43,378,22,'#474d4f');text('M O D Y',256,300,113,'#3b4343',408);text('OIOY GROUP',256,381,40,'#394349',265)});
+  const hulax=paint(({rect,poly,circle,gr,text,glass,poster})=>{
     gr(0,0,W,H,['#58636c','#d5d4cf','#a3a9ad','#59636c']);
     rect(0,4,W,34,'#27333d');rect(0,39,W,6,'#dbdcda');rect(0,68,W,16,'#4f5e66');
     for(let k=0;k<8;k++){const x=4+k*64;gr(x,92,55,175,['#71818a','#e1dcd2','#8b9499']);circle(x+26,101,25,'#58616a');circle(x+26,104,19,'#bfbed0');rect(x+7,155,42,73,'#71818c');rect(x+7,227,41,27,'#d9d8cb');}
-    rect(0,273,W,24,'#293943');text('HUMAX   PAVILION',256,292,21,'#fff4dc',354);
+    rect(0,273,W,24,'#293943');text('HULAX   PAVILION',256,292,21,'#fff4dc',354);
     poster(14,302,181,75,'CINEMA',['#67486b','#d05561','#fff4cb']);rect(5,382,215,32,'#313944');text('Pavilion',108,407,28,'#f5efe9',191);glass(6,416,210,96,6,2);
     rect(234,350,274,162,'#dfae9b');for(const x of [261,472]){rect(x-14,367,28,145,'#efc0a7');poly([[x-26,366],[x,319],[x+25,366]],'#565486');rect(x-26,364,51,9,'#b68e94');circle(x,384,8,'#755c71')}
-    circle(367,481,48,'#735e64');rect(319,480,96,32,'#735e64');text('Disney Store',365,428,21,'#714b69',166);text('4F  HUMAX CINEMA',256,333,17,'#fff',133);
+    circle(367,481,48,'#735e64');rect(319,480,96,32,'#735e64');text('Dreamy Store',365,428,21,'#714b69',166);text('4F  HULAX CINEMA',256,333,17,'#fff',133);
   });
-  const station=paint(({rect,glass,text,poly})=>{rect(0,0,W,H,'#bebdb3');for(let j=0;j<6;j++)rect(0,j*36,512,3,'#9b9e98');glass(0,0,W,57,18,2);rect(0,167,W,24,'#545a5b');rect(0,197,W,87,'#f4f1dc');rect(0,270,512,14,'#3a8f58');text('JR',53,252,58,'#399355',84);text('渋谷駅',197,250,44,'#343e42',169);text('ハチ公口',390,252,31,'#47585b',129);rect(0,286,W,226,'#263340');for(let j=0;j<5;j++){rect(9+j*110,289,7,224,'#b4bdba');rect(22+j*102,397,35,108,'#758c99');rect(18+j*102,389,39,18,'#329a66');rect(24+j*102,394,16,6,'#ddf4a7')}text('Shibuya Station  /  Hachikō Gate',255,319,15,'#dfdece',444)});
+  const station=paint(({rect,glass,text,poly})=>{rect(0,0,W,H,'#bebdb3');for(let j=0;j<6;j++)rect(0,j*36,512,3,'#9b9e98');glass(0,0,W,57,18,2);rect(0,167,W,24,'#545a5b');rect(0,197,W,87,'#f4f1dc');rect(0,270,512,14,'#3a8f58');text('TR',53,252,58,'#399355',84);text('渋谷駅',197,250,44,'#343e42',169);text('ハチ公口',390,252,31,'#47585b',129);rect(0,286,W,226,'#263340');for(let j=0;j<5;j++){rect(9+j*110,289,7,224,'#b4bdba');rect(22+j*102,397,35,108,'#758c99');rect(18+j*102,389,39,18,'#329a66');rect(24+j*102,394,16,6,'#ddf4a7')}text('Shibuya Station  /  Hachikō Gate',255,319,15,'#dfdece',444)});
   const bridge=paint(({rect,glass})=>{rect(0,0,W,H,'#bfc4bd');rect(0,22,W,25,'#e1e0d5');glass(0,83,W,204,14,2,'#617984');rect(0,380,W,35,'#d8d8c9');rect(0,439,W,73,'#898f90')});
   function solid(pts,color){const f={pts,color};props.push(f);faces.push(f)}
   function panel(a,b,base,height,texture,u0=0,u1=1) {
@@ -146,8 +146,8 @@
     for(let j=0;j<4;j++){const a=p[j],b=p[(j+1)%4];if(frontTex)panel(a,b,y,h,frontTex);else solid([[a[0],y,a[1]],[b[0],y,b[1]],[b[0],y+h,b[1]],[a[0],y+h,a[1]]],col)}
     solid(p.map(([a,b])=>[a,y+h,b]),col);solid(p.map(([a,b])=>[a,y,b]),col);
   }
-  shell([-59,-73],plain,[[-77,-73],[-42,-80]],qArt,true); // QFRONT curtain wall curves around the crossing.
-  shell([-7,-70],magnetSide,[[-22,-50],[2,-40]],magnet);
+  shell([-59,-73],plain,[[-77,-73],[-42,-80]],qArt,true); // QFLOOR curtain wall curves around the crossing.
+  shell([-7,-70],magnexSide,[[-22,-50],[2,-40]],magnex);
   const s109=shell([-214,-44],mall,[],mall); drum(-184,-38,8.8,s109,47,1.36,cylinder,mall);
   const aBase=shell([-58,-104],department('A',false),[[-42,-80],[-36,-128]],department('A',true));
   shell([-54,-177],department('B',false),[[-76,-153],[-31,-149]],department('B',true));
@@ -157,14 +157,14 @@
   for(const y of [10,17,27])cuboid(-63,aBase+y,-140,7.9,2.65,18.8,'#919c9d',bridge);
   const mBase=shell([-45,-266],plain,[[-62,-250],[-30,-236]],modi);
   drum(-42.3,-243.3,8.1,mBase+35.15,7.9,-.23,modiCrown,modiCrown);
-  shell([-72,-216],plain,[[-60,-211],[-79,-230]],humax);
+  shell([-72,-216],plain,[[-60,-211],[-79,-230]],hulax);
   const stationY=shell([10,10],plain,[[0,-10],[5,34]],station,false,19.4);
   const spanY=ground([13,-23])+5.3;
   const girder=paint(({rect,glass,text,poly})=>{
     rect(0,0,W,H,'#50665e');rect(0,17,W,65,'#c4d2c8');glass(0,98,W,116,12,1,'#547c83');
     rect(0,240,W,190,'#426456');rect(0,431,W,32,'#8da399');rect(0,477,W,35,'#203836');
     for(let x=-35;x<W;x+=58)poly([[x,435],[x+20,435],[x+69,242],[x+49,242]],'#809d87');
-    rect(143,260,237,110,'#d7e3d4');rect(157,279,209,70,'#397552');text('JR 渋谷駅',259,330,53,'#f7faf1',190);
+    rect(143,260,237,110,'#d7e3d4');rect(157,279,209,70,'#397552');text('TR 渋谷駅',259,330,53,'#f7faf1',190);
   });
   // Railway deck over the eastbound road to Miyamasuzaka. Leave the road clear below.
   cuboid(11.6,spanY,-24.2,11.6,3.68,33,'#536762',girder);
@@ -182,27 +182,27 @@
   const back=sides.map(([x,z])=>[x-.028,z+.032]);
   panel(back[1],back[0],gateY+3.47,.72,centerGate);
 
-  // The low triangular building west of QFRONT, across the mouth of Center-gai.
+  // The low triangular building west of QFLOOR, across the mouth of Center-gai.
   const pharmacy=paint(({rect,glass,gr,text,shop})=>{
     gr(0,0,W,H,['#6b6b72','#ab9e99','#544d5a']);glass(0,7,512,133,8,3,'#56566a');
     rect(8,150,490,132,'#e34e3c');text('渋谷',245,248,87,'#ffe5a5',319);
-    rect(0,293,512,103,'#3375c6');rect(12,307,488,72,'#fcf3b9');text('三千里薬品',256,365,57,'#c53647',469);
-    shop(421,'三千里薬品　宇田川店');
+    rect(0,293,512,103,'#3375c6');rect(12,307,488,72,'#fcf3b9');text('三百里薬品',256,365,57,'#c53647',469);
+    shop(421,'三百里薬品　宇田川店');
   });
   const shibuyaRoof=paint(({rect,text,gr,poster})=>{
-    rect(0,0,W,H,'#263849');rect(5,4,502,93,'#09538f');text('Hisamitsu',256,74,57,'#fffae1',430);
-    rect(5,101,502,118,'#179457');text('サロンパス',256,184,67,'#fcffe7',468);
+    rect(0,0,W,H,'#263849');rect(5,4,502,93,'#09538f');text('Hisamizu',256,74,57,'#fffae1',430);
+    rect(5,101,502,118,'#179457');text('サロンピタ',256,184,67,'#fcffe7',468);
     gr(6,224,500,38,['#ebcd53','#ffda66','#f6b758']);
     rect(6,269,500,63,'#e42c54');text('TOKYO  NOW',256,316,45,'#fff2d7',419);
     poster(5,338,502,167,'NEON BEAT',['#482d55','#e57c38','#ffedba']);
   });
   const bookstore=paint(({rect,glass,poster,text,shop})=>{
     rect(0,0,W,H,'#cac9bd');glass(5,15,502,261,13,7,'#76929d');
-    rect(17,67,210,191,'#26447a');text('BOOKS',119,161,51,'#ffe8a5',187);text('TAISEIDO',119,215,34,'#f9fcdd',194);
+    rect(17,67,210,191,'#26447a');text('BOOKS',119,161,51,'#ffe8a5',187);text('TAISEIYA',119,215,34,'#f9fcdd',194);
     poster(245,89,243,132,'READ!', ['#6e3559','#de7451','#f5e5ac']);
-    rect(0,296,W,94,'#13588e');text('大 盛 堂 書 店',256,362,49,'#fff8df',462);shop(423,'BOOKS  TAISEIDO');
+    rect(0,296,W,94,'#13588e');text('大 盛 屋 書 店',256,362,49,'#fff8df',462);shop(423,'BOOKS  TAISEIYA');
   });
-  const narrow=paint(({rect,text})=>{rect(0,0,W,H,'#d8413b');rect(13,9,486,494,'#a02432');['三','千','里','薬','品'].forEach((s,i)=>text(s,256,100+i*96,84,'#ffe5a0',438,900))});
+  const narrow=paint(({rect,text})=>{rect(0,0,W,H,'#d8413b');rect(13,9,486,494,'#a02432');['三','百','里','薬','品'].forEach((s,i)=>text(s,256,100+i*96,84,'#ffe5a0',438,900))});
   const drugLevel=shell([-97,-66],plain,[[-115,-52],[-106,-84]],pharmacy);
   shell([-130,-67],plain,[[-142,-54],[-120,-51]],bookstore);
   // The real sign tower steps above the roof. Draw both faces on its corner for parallax.

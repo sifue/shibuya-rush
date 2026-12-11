@@ -5,15 +5,16 @@ function stored(key,value){
   try{if(value===undefined)return localStorage.getItem(key)||'';localStorage.setItem(key,value);}catch{}
   return '';
 }
-let mode='home',page='',muted=stored('rush-muted')==='1',loadPromise,run,ticket,rankOrder='score',lastFriend='',runId;
+let mode='home',page='',muted=stored('rush-muted')==='1',loadPromise,run,ticket,rankOrder='score',runId;
 let runnerToken=stored('rush-runner-token'),runnerName=stored('rush-runner-name');
+let steadyCamera=stored('rush-steady-camera')==='1';
 const prompts=[
 ['CHASE / 雑踏チェイス','Instrumental original arcade chase theme, 174 BPM in D minor, playful gothic carnival meets Tokyo electro-punk. Launch straight into a detuned calliope hook, snarling brass stabs, rubbery distorted bass, pizzicato strings and punchy breakbeats. Every 8 bars add a ticking clock, offbeat snare fill or a one-beat drop for a dash. In the last 16 bars accelerate the perceived pulse with double-time hats and rising chromatic runs. Keep the midrange clear for footsteps and alerts. Two-minute seamless loop, no vocals.'],
 ['CLEAR / 上映に間に合った！','Original instrumental arcade victory cue, 150 BPM, 25 seconds with a clean ending. Open with a relieved breath of silence, then a punchy four-note ascending brass fanfare. Turn a tense minor motif into bright D major with sparkling FM bells, handclaps, syncopated city-pop bass, warm strings and a big drum fill. Convey two friends meeting outside a Tokyo cinema just in time. End with a short held major-sixth chord and a tiny ticket-machine ding. No vocals.']];
 const clock=s=>Math.floor(Math.max(0,s)/60).toString().padStart(2,'0')+':'+Math.floor(Math.max(0,s)%60).toString().padStart(2,'0');
 const show=(name,kicker,html)=>{page=name;modal.classList.toggle('victory',name==='result'&&Boolean(run?.win));modal.classList.toggle('failure-result',name==='result'&&!run?.win);if(name!=='result')$('confetti').replaceChildren();$('kicker').textContent=kicker;panel.innerHTML=html;if(!modal.open)modal.showModal()};
 function home(){audioStop();page='';mode='home';modal.close();$('confetti').replaceChildren();$('arena').hidden=true;$('lobby').hidden=false;if(document.pointerLockElement)document.exitPointerLock()}
-function guide(){show('guide','遊びかた','<h2>人波を読んで、映画館へ。</h2><p><b>① 地図を見る</b><br>映画館の印を目指します。赤い混雑路を抜けるか、青緑の空いた通りへ回るかを選びましょう。QFRONT左手のセンター街や、西武の連絡橋下も通れます。黄色い矢印が映画館の方向、ひし形の印が寄り道ボーナスです。光るチャームの看板の真下を通ると獲得できます。地図をタップすると拡大できます。</p><p><b>② 体をすべらせてかわす</b><br>PCはWASDで移動、マウスで視点操作。スマホは左のスティックで移動し、右側をスワイプして振り向きます。</p><p><b>③ ここぞという瞬間にダッシュ</b><br>PCはスペースまたは右クリック、スマホはDASHボタンで一気に突破。赤い輪郭は危険な相手。左下にセリフ、中央に回避のヒントが出ます。接触は体力を削りますが、ダッシュ中に障害物を吹き飛ばすと加点。再使用まで少し待ちます。</p><button class="action" id="back">タイトルへ戻る</button>');$('back').onclick=home}
+function guide(){show('guide','遊びかた','<h2>人波を読んで、映画館へ。</h2><p><b>① 地図を見る</b><br>映画館の印を目指します。赤い混雑路を抜けるか、青緑の空いた通りへ回るかを選びましょう。QFLOOR左手のセンター街や、西歩の連絡橋下も通れます。黄色い矢印が映画館の方向、ひし形の印が寄り道ボーナスです。光るチャームの看板の真下を通ると獲得できます。地図をタップすると拡大できます。</p><p><b>② 体をすべらせてかわす</b><br>PCはWASDで移動、マウスで視点操作。スマホは左のスティックで移動し、右側をスワイプして振り向きます。</p><p><b>③ ここぞという瞬間にダッシュ</b><br>PCはスペースまたは右クリック、スマホはDASHボタンで一気に突破。赤い輪郭は危険な相手。左下にセリフ、中央に回避のヒントが出ます。接触は体力を削りますが、ダッシュ中に障害物を吹き飛ばすと加点。再使用まで少し待ちます。</p><button class="action" id="back">タイトルへ戻る</button>');$('back').onclick=home}
 function credits(){show('credits','CITY DATA / SOUND','<h2>都市データ・サウンド</h2><p>国土交通省 Project PLATEAUの渋谷区建築物データを加工。道路は © OpenStreetMap contributors。混雑と通行人はゲーム内の演出です。</p><a href="/geo-sources.html" target="_blank">加工方法と出典</a> ／ <a href="/design.html" target="_blank">ステージの設計</a><h3>Suno用 BGMプロンプト</h3>'+prompts.map(([n,p])=>'<p>'+n+'</p><textarea readonly aria-label="'+n+'">'+p+'</textarea>').join('')+'<h3>作成した曲で遊ぶ</h3><p>ゲーム中は「Gothic Carnival Chase」、クリア時は「Victory Chime」が流れます。この端末の音声を選ぶと、今回のタブで曲を変更できます。</p><label>ゲーム中 <input type="file" id="chaseTrack" accept="audio/*"></label><br><label>クリア時 <input type="file" id="clearTrack" accept="audio/*"></label>');for(const id of ['chaseTrack','clearTrack'])$(id).onchange=e=>{const file=e.target.files[0];if(!file)return;if(tracks[id].startsWith('blob:'))URL.revokeObjectURL(tracks[id]);tracks[id]=URL.createObjectURL(file)}}
 const tracks={chaseTrack:'/audio/gothic-carnival-chase.m4a',clearTrack:'/audio/victory-chime.m4a'};
 const music=new Audio();
@@ -102,7 +103,7 @@ async function ranking(sort='score',version=mode==='finished'?run?.version:undef
 }
 function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
 function engine(){return loadPromise??=(async()=>{await script('/geo.js');await script('/streets.js');await script('/landmarks.js');await import('/game.js');if(!window.Game)throw Error()})().catch(e=>{loadPromise=null;throw e})}
-async function start(){if(mode==='loading')return;mode='loading';$('pickup-toast').hidden=true;musicPlay('chaseTrack');modal.close();$('start').disabled=true;$('start').setAttribute('aria-busy','true');try{await engine();runId=crypto.randomUUID?.();ticket=beginTicket(runId);lastFriend='';$('log').replaceChildren();$('arena').hidden=false;$('lobby').hidden=true;mode='playing';$('notice').textContent='';window.Game.mute(muted);window.Game.start();if(document.hidden)pause()}catch(e){home();show('error','START ERROR','<h2>ゲームを開始できませんでした</h2><p>通信状態を確認し、ページを再読み込みしてください。</p>');console.error(e)}finally{$('start').disabled=false;$('start').removeAttribute('aria-busy')}}
+async function start(){if(mode==='loading')return;mode='loading';$('pickup-toast').hidden=true;musicPlay('chaseTrack');modal.close();$('start').disabled=true;$('start').setAttribute('aria-busy','true');try{await engine();runId=crypto.randomUUID?.();ticket=beginTicket(runId);$('log').replaceChildren();$('arena').hidden=false;$('lobby').hidden=true;mode='playing';$('notice').textContent='';window.Game.mute(muted);window.Game.setSteadyCamera(steadyCamera);window.Game.start();if(document.hidden)pause()}catch(e){home();show('error','START ERROR','<h2>ゲームを開始できませんでした</h2><p>通信状態を確認し、ページを再読み込みしてください。</p>');console.error(e)}finally{$('start').disabled=false;$('start').removeAttribute('aria-busy')}}
 async function beginTicket(id){
   for(let attempt=0;attempt<3;attempt++){
     try{return {session:await api('run',{id,version:gameVersion})};}
@@ -112,12 +113,21 @@ async function beginTicket(id){
     }
   }
 }
-function pause(){if(mode!=='playing')return;mode='paused';Game.pause();pauseMusic();if(document.pointerLockElement)document.exitPointerLock();show('pause','一時停止','<h2>ちょっとひと休み</h2><p>タイマーを止めています。</p><button class="action" id="resume">ゲームに戻る</button><button class="sub" id="quit">ロビーへ戻る</button>');$('resume').onclick=resume;$('quit').onclick=home}
+function pause(){if(mode!=='playing')return;mode='paused';Game.pause();pauseMusic();if(document.pointerLockElement)document.exitPointerLock();pauseMenu()}
+function pauseMenu(){show('pause','一時停止','<h2>ちょっとひと休み</h2><p>タイマーを止めています。</p><button class="action" id="resume">ゲームに戻る</button><button class="sub" id="pause-options">オプション</button><button class="sub" id="quit">ロビーへ戻る</button>');$('resume').onclick=resume;$('pause-options').onclick=options;$('quit').onclick=home}
+function options(){
+  show('options','オプション','<h2>オプション</h2><label class="option-toggle"><input id="steady-camera" type="checkbox"> 揺れなし</label><p>走るときの視点の上下動、ダッシュ時のズーム、衝突や転倒時の画面揺れを抑えます。</p><button class="sub" id="options-back">戻る</button>');
+  const input=$('steady-camera');input.checked=steadyCamera;
+  input.onchange=()=>{steadyCamera=input.checked;stored('rush-steady-camera',steadyCamera?'1':'0');window.Game?.setSteadyCamera(steadyCamera);applyMotionOption()};
+  $('options-back').onclick=()=>mode==='paused'?pauseMenu():home();
+}
+function applyMotionOption(){ $('arena').classList.toggle('steady-camera',steadyCamera); }
+applyMotionOption();
 function resume(){if(mode!=='paused')return;modal.close();mode='playing';Game.resume();continueMusic()}
 function result(){
   const r=run,fmt=value=>Number(value||0).toLocaleString('ja-JP');
   const ending=r.win?`
-    <figure class="ending-cut reunion-cut"><img src="/victory-reunion.webp" alt="昼の渋谷HUMAXシネマの入口で、ふたりがハイタッチする">
+    <figure class="ending-cut reunion-cut"><img src="/victory-reunion.webp" alt="昼の渋谷HULAXシネマの入口で、ふたりがハイタッチする">
       <figcaption>友達「来た！ 一緒に入ろう！」</figcaption>
     </figure>
     <div class="score-breakdown"><span>残りHP ${r.bonus.hp} × 5 <b>+${fmt(r.bonus.health)} pt</b></span>
@@ -209,7 +219,7 @@ function wireShare(result){
     button.onclick=()=>navigator.share({title:'SHIBUYA RUSH!',text:message,url}).catch(error=>{if(error.name!=='AbortError')status.textContent='コピーから共有できます。'});
   }
 }
-window.addEventListener('hud',({detail:d})=>{if(mode!=='playing')return;paintRunner(d);$('timer').textContent=clock(Math.ceil(d.remaining));$('timer').classList.toggle('urgent',d.remaining<25);$('points').textContent=d.score;$('health').value=d.hp;$('distance').textContent='直線 '+Math.round(d.distance)+' m';paintDash(d);$('notice').textContent=d.message||'';const f=d.remaining<15?'😠 友達「もう始まっちゃうよ！」':d.remaining<45?'😟 友達「いまどのへん？」':d.remaining<140?'':'';if(f!==lastFriend){lastFriend=f;if(f)addLine(f.split(' ')[0]+' 友達',f.replace(/^.*?「|」$/gu,''))}});
+window.addEventListener('hud',({detail:d})=>{if(mode!=='playing')return;paintRunner(d);$('timer').textContent=clock(Math.ceil(d.remaining));$('timer').classList.toggle('urgent',d.remaining<25);$('points').textContent=d.score;$('health').value=d.hp;$('distance').textContent='直線 '+Math.round(d.distance)+' m';paintDash(d);$('notice').textContent=d.message||''});
 window.addEventListener('finish',({detail:d})=>{if(mode!=='playing')return;mode='finished';run=d;if(d.win)musicPlay('clearTrack');else audioStop();if(document.pointerLockElement)document.exitPointerLock();if(d.win){run.ticket=ticket;run.id=runId;}result();if(d.win)celebrate()});
 const dashButton=$('dash');
 let dashPressedByTouch=false;
@@ -222,13 +232,14 @@ dashButton.addEventListener('click',event=>{
   if(dashPressedByTouch&&(event.pointerType==='touch'||event.detail>0))return;
   window.Game?.dash();
 });
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>({ranking,guide,credits}[b.dataset.open])());$('start').onclick=start;$('pause').onclick=pause;$('navbox').onclick=()=>Game.map();$('close').onclick=()=>mode==='paused'?resume():mode==='finished'&&page==='ranking'?result():home();modal.oncancel=e=>{e.preventDefault();$('close').click()};document.addEventListener('keydown',e=>{if(e.code==='Escape'&&mode==='playing')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});function setSound(){music.muted=muted;const b=$('sound');b.querySelector('span').textContent=muted?'OFF':'ON';b.setAttribute('aria-pressed',String(!muted));window.Game?.mute(muted)}$('sound').onclick=()=>{muted=!muted;stored('rush-muted',muted?'1':'0');setSound()};setSound();
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>({ranking,guide,credits,options}[b.dataset.open])());$('start').onclick=start;$('pause').onclick=pause;$('navbox').onclick=()=>Game.map();$('close').onclick=()=>mode==='paused'?(page==='options'?pauseMenu():resume()):mode==='finished'&&page==='ranking'?result():home();modal.oncancel=e=>{e.preventDefault();$('close').click()};document.addEventListener('keydown',e=>{if(e.code==='Escape'&&mode==='playing')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});function setSound(){music.muted=muted;const b=$('sound');b.querySelector('span').textContent=muted?'OFF':'ON';b.setAttribute('aria-pressed',String(!muted));window.Game?.mute(muted)}$('sound').onclick=()=>{muted=!muted;stored('rush-muted',muted?'1':'0');setSound()};setSound();
 
 window.addEventListener('pausegame',pause);
 
 function addLine(speaker,text){
   const log=$('log'), line=document.createElement('li'), name=document.createElement('b');
   name.textContent=speaker;
+  line.dataset.voice=speaker==='友達'?'friend':speaker==='わたし'?'player':'street';
   line.append(name, document.createTextNode(text));
   log.append(line);
   while(log.children.length>3)log.firstElementChild.remove();

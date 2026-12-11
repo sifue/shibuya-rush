@@ -59,8 +59,8 @@ export class LiteRenderer {
      }else this.addFace(face.pts,face.color||'#9099a8');
    }
    const ground=(poly,color,offset=.015)=>{const pts=poly.map(([x,z])=>[x,this.height(x,z)+offset,z]);this.ground.push({pts,color,bb:bounds(pts)})};
-   const colors={road:'#555965',sidewalk:'#d0c7bb',plaza:'#d9cbb8',pedestrian:'#d4c6bc',alley:'#c3a898',seibuRoad:'#555965',seibuWalk:'#d0c7bb'};
-   for(const kind of ['road','plaza','pedestrian','sidewalk','alley','seibuRoad','seibuWalk']){
+   const colors={road:'#555965',sidewalk:'#d0c7bb',plaza:'#d9cbb8',pedestrian:'#d4c6bc',alley:'#c3a898',seihoRoad:'#555965',seihoWalk:'#d0c7bb'};
+   for(const kind of ['road','plaza','pedestrian','sidewalk','alley','seihoRoad','seihoWalk']){
      for(const surface of streets.surfaces.filter(s=>(s.renderKind||s.kind)===kind)){
        const ring=points=>points.map(([x,z])=>new Vector2(x,z)),border=ring(surface.poly),holes=(surface.holes||[]).map(ring);
        const tris=ShapeUtils.triangulateShape(border,holes),verts=border.concat(...holes);

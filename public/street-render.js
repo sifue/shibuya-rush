@@ -27,7 +27,7 @@ function renderBuffer(scene,buf,material){
   if(buf.uv?.length)g.setAttribute('uv',new T.Float32BufferAttribute(buf.uv,2));scene.add(new T.Mesh(g,material));
 }
 export function addSurfaces(scene,st){
-  const buffers={road:groundBuffers(),sidewalk:groundBuffers(),plaza:groundBuffers(),alley:groundBuffers(),seibuRoad:groundBuffers(),seibuWalk:groundBuffers(),mark:groundBuffers(),line:groundBuffers(),tactile:groundBuffers(),crossEdge:groundBuffers(),curb:groundBuffers()};
+  const buffers={road:groundBuffers(),sidewalk:groundBuffers(),plaza:groundBuffers(),alley:groundBuffers(),seihoRoad:groundBuffers(),seihoWalk:groundBuffers(),mark:groundBuffers(),line:groundBuffers(),tactile:groundBuffers(),crossEdge:groundBuffers(),curb:groundBuffers()};
   const H=(x,z)=>st.heightAt(x,z);
   for(const s of st.surfaces){
     const kind=s.renderKind||s.kind;
@@ -35,7 +35,7 @@ export function addSurfaces(scene,st){
     const ring=pts=>pts.map(([x,z])=>new T.Vector2(x,z));
     const contour=ring(s.poly),holes=(s.holes||[]).map(ring);
     const tris=T.ShapeUtils.triangulateShape(contour,holes),pts=contour.concat(...holes).map(v=>[v.x,v.y]);
-    for(const [i,j,k] of tris)landTriangle(buffers[kind],pts[i],pts[j],pts[k],H,{road:.018,seibuRoad:.095,seibuWalk:.108}[kind]??.085);
+    for(const [i,j,k] of tris)landTriangle(buffers[kind],pts[i],pts[j],pts[k],H,{road:.018,seihoRoad:.095,seihoWalk:.108}[kind]??.085);
   }
   function stripe(out,x,z,dx,dz,w,l,lift){
     const pts=[];for(const [along,across] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
@@ -69,8 +69,8 @@ export function addSurfaces(scene,st){
   const asphalt=streetTexture(false),tiles=streetTexture(true);
   renderBuffer(scene,buffers.road,basic({map:asphalt}));
   renderBuffer(scene,buffers.sidewalk,basic({map:tiles}));renderBuffer(scene,buffers.plaza,basic({map:tiles,color:0xebdfd0}));renderBuffer(scene,buffers.alley,basic({map:tiles,color:0xd3ab9b}));
-  renderBuffer(scene,buffers.seibuRoad,basic({map:asphalt}));
-  renderBuffer(scene,buffers.seibuWalk,basic({map:tiles}));
+  renderBuffer(scene,buffers.seihoRoad,basic({map:asphalt}));
+  renderBuffer(scene,buffers.seihoWalk,basic({map:tiles}));
   renderBuffer(scene,buffers.mark,basic({color:'#f0ecde'}));renderBuffer(scene,buffers.line,basic({color:'#e4dbc3'}));
   renderBuffer(scene,buffers.tactile,basic({color:'#e7ad4e'}));
   renderBuffer(scene,buffers.crossEdge,basic({color:'#88bdab'}));

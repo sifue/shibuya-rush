@@ -387,3 +387,10 @@ dialog:not(.victory) table{font-size:clamp(14px,2.5vw,17px)}
 .rank-filters select{max-width:100%;min-height:44px;border:2px solid #855749;border-radius:15px;padding:7px 12px;background:#fff1c7;color:#4d3032;font:inherit}
 .rank-filters>div{display:flex;flex-wrap:wrap;gap:.6rem}
 #record-version{justify-self:start;margin:0 0 .35rem;background:#f3d59f;color:#50343a;padding:4px 10px;border-radius:999px}
+
+.title-nav .option-control span{display:grid;place-items:center;width:52%;min-width:38px;aspect-ratio:1;border:2px solid #6b4137;border-radius:50% 46% 49% 43%;background:#ffe6ad;color:#664035;box-shadow:0 3px #6b4137;font:900 clamp(23px,3vw,36px)/1 system-ui}
+.option-toggle{display:flex;gap:.65rem;align-items:center;font:900 1.15rem "Rush Maru",system-ui;cursor:pointer}
+.option-toggle input{width:1.3rem;height:1.3rem;accent-color:#28634d}
+#log li[data-voice=friend] b{color:#305c4c}
+#log li[data-voice=player] b{color:#943b43}
+#arena.steady-camera :is(#hud,#runner-hud img,#runner-hud::before,#timer,#dash,#sleeve){animation:none}

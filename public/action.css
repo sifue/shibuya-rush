@@ -9,3 +9,4 @@
 }
 @keyframes dash-wake{from{opacity:.18;transform:scale(.94)}}
 @media(prefers-reduced-motion:reduce){#arena.boosting::after{background:radial-gradient(ellipse at center,transparent 65%,#eaba8054);animation:none}}
+#arena.steady-camera.boosting::after{background:radial-gradient(ellipse at center,transparent 65%,#eaba8054);animation:none}

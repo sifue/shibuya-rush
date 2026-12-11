@@ -153,6 +153,6 @@ export function createWorldGuide(canvas,city,streets) {
     path(corners,'#252b39',width+3);path(corners,'#ffda66',width);
     for(let i=0;i<8;i+=2)path([post(-2.18+i*.545,3.55),post(-2.18+(i+1)*.545,3.55)],'#ff77ba',width);
     const top=post(0,3.8);
-    if(top)tag(ctx,dist<12?'GOAL　待ち合わせ場所':'GOAL　渋谷HUMAX',top[0],top[1]-6,'#fff09a',Math.min(18,Math.max(11,h/(dist*2.2))));
+    if(top)tag(ctx,dist<12?'GOAL　待ち合わせ場所':'GOAL　渋谷HULAX',top[0],top[1]-6,'#fff09a',Math.min(18,Math.max(11,h/(dist*2.2))));
   };
 }

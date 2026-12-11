@@ -104,7 +104,7 @@ export function buildStreet(scene, city,streets) {
   const [gx,gz]=city.nodes[city.goal];
   const goal=new T.Group();goal.position.set(gx,streets.heightAt(gx,gz)+.09,gz);scene.add(goal);
   const ring=new T.Mesh(new T.RingGeometry(2.15,2.42,48),new T.MeshBasicMaterial({color:'#ffe397',side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.095;goal.add(ring);
-  const card=document.createElement('canvas');card.width=512;card.height=168;const p=card.getContext('2d');p.fillStyle='#202d3f';p.fillRect(0,0,512,168);p.fillStyle='#ffdc87';p.fillRect(0,0,512,9);p.textAlign='center';p.font='bold 35px sans-serif';p.fillText('待ち合わせ場所',256,60);p.fillStyle='#fff9eb';p.font='bold 46px sans-serif';p.fillText('HUMAX CINEMA',256,126);
+  const card=document.createElement('canvas');card.width=512;card.height=168;const p=card.getContext('2d');p.fillStyle='#202d3f';p.fillRect(0,0,512,168);p.fillStyle='#ffdc87';p.fillRect(0,0,512,9);p.textAlign='center';p.font='bold 35px sans-serif';p.fillText('待ち合わせ場所',256,60);p.fillStyle='#fff9eb';p.font='bold 46px sans-serif';p.fillText('HULAX CINEMA',256,126);
   const ct=new T.CanvasTexture(card);ct.colorSpace=T.SRGBColorSpace;
   const flag=new T.Sprite(new T.SpriteMaterial({map:ct}));flag.position.set(0,4.2,0);flag.scale.set(5.4,1.8,1);goal.add(flag);
   return goal;
