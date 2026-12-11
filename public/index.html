@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141119"><title>SHIBUYA RUSH! ｜ 渋谷シネマラン</title><meta name="description" content="渋谷の雑踏をかけ抜け、映画館へ。ブラウザで遊べるアクションゲーム。"><meta property="og:title" content="SHIBUYA RUSH!｜渋谷シネマラン"><meta property="og:description" content="人波をかわして、上映時間までに映画館へ！"><meta property="og:type" content="website"><meta property="og:image" content="https://shibuya-rush-cinema-run.sifue.chatgpt.site/share-card.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/console.css"></head><body>
+<main id="lobby" class="rush-title">
+  <div class="title-city" aria-hidden="true"><img class="title-clouds" src="/title/clouds.svg" alt=""></div>
+  <canvas id="title-crowd" aria-hidden="true"></canvas>
+  <div class="title-shade" aria-hidden="true"></div>
+  <button id="hero-hello" class="hero-hello" type="button" aria-label="映画の半券を持つ主人公に声をかける">
+    <span class="hero-silhouette"><img src="/hero-motion.svg" alt=""></span>
+    <span class="hero-reaction" aria-hidden="true">✦</span>
+  </button>
+  <div class="street-play" aria-label="ロビーの街を触って遊ぶ">
+    <button type="button" class="street-spot" data-reaction="sky" aria-label="空をつつく"><span aria-hidden="true">✦</span><i aria-hidden="true">☁</i></button>
+    <button type="button" class="street-spot" data-reaction="sign" aria-label="Q's EYEの看板を切り替える"><span aria-hidden="true">✦</span><i aria-hidden="true"><b>NOW<br>SHOWING</b></i></button>
+    <button type="button" class="street-spot" data-reaction="crossing" aria-label="横断歩道の人たちに手を振る"><span aria-hidden="true">✦</span><i aria-hidden="true">♪</i></button>
+    <button type="button" class="street-spot" data-reaction="cars" aria-label="通りの車に合図する"><span aria-hidden="true">✦</span><i aria-hidden="true">PON!</i></button>
+  </div>
+  <div class="title-controls">
+    <h1 class="screen-title"><img src="/title/logo.svg" alt="SHIBUYA RUSH!"></h1>
+    <div class="menu-actions">
+      <button id="start" class="art-control" type="button" aria-label="ゲームスタート"><img src="/title/start.svg" alt=""><span class="art-loading" aria-hidden="true"></span></button>
+      <button data-open="guide" class="art-control guide-ticket" type="button" aria-label="遊びかた"><img src="/title/guide.svg" alt=""></button>
+    </div>
+  </div>
+  <nav class="title-nav" aria-label="タイトルメニュー"><button data-open="ranking" class="art-control" type="button" aria-label="ランキング"><img src="/title/rank.svg" alt=""></button><button id="sound" class="art-control" type="button" aria-label="音声切替"><img src="/title/audio.svg" alt=""><span class="sound-state" aria-hidden="true">ON</span></button></nav>
+  <footer class="title-footer"><a class="art-control" href="/photo-guide.html" target="_blank" rel="noopener" aria-label="街並み資料"><img src="/title/map.svg" alt=""></a><button data-open="credits" class="art-control" type="button" aria-label="都市データとBGM"><img src="/title/info.svg" alt=""></button></footer>
+</main>
+<section id="arena" hidden><canvas id="world"></canvas><div id="hud"><div class="stat timer-badge"><small>上映まで</small><b id="timer">02:30</b></div><div class="stat stamina-badge"><small>体力</small><progress id="health" max="100" value="100"></progress></div><div class="stat score-badge"><small>SCORE</small><b id="points">0</b></div><button id="pause" aria-label="一時停止">Ⅱ</button></div><button id="navbox" type="button" aria-label="混雑マップの拡大・縮小"><canvas id="map" width="300" height="300" aria-label="混雑ルートマップ"></canvas><b id="distance"></b><span id="cross-status" hidden></span><small>青緑 空き ／ 赤 混雑 ／ ◇ 特典</small></button><figure id="runner-hud" data-pose="run" aria-label="走る主人公">
+<img data-portrait="run" src="/portraits/run.webp" alt="">
+<img data-portrait="dash" src="/portraits/dash.webp" alt="">
+<img data-portrait="hurt" src="/portraits/hurt.webp" alt="">
+<figcaption id="runner-mood" hidden></figcaption>
+</figure><div id="crosshair">·</div><div id="notice"></div><div id="pickup-toast" role="status" hidden></div><section id="talk" aria-label="会話ログ"><h2>会話ログ</h2><ol id="log" aria-live="polite"></ol></section><div id="sleeve" aria-hidden="true"><i></i></div><div id="joystick"><div id="stick"></div></div><button id="dash" aria-label="ダッシュ"><span id="dash-state">DASH</span><small id="dash-caption">使用可</small></button></section>
+<dialog id="dialog"><div class="modalHead"><span class="eyebrow pink" id="kicker"></span><button id="close" aria-label="閉じる">×</button></div><div id="body"></div><div id="confetti" aria-hidden="true"></div></dialog>
+<script src="/ui.js"></script><script type="module" src="/title-city.js"></script></body></html>

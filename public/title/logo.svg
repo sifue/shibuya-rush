@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 0 661 286" role="img" aria-labelledby="name">
+<title id="name">SHIBUYA RUSH!</title>
+<defs>
+  <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#ffd58d"/></linearGradient>
+  <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffbd88"/><stop offset=".55" stop-color="#f39069"/><stop offset="1" stop-color="#dc6d57"/></linearGradient>
+  <!-- Rounded original lettering drawn as reusable strokes. -->
+  <path id="s" d="M46 13c-3-7-10-9-18-9C16 4 8 9 8 18c0 19 41 8 41 29 0 10-10 16-23 16-11 0-19-4-23-12"/>
+  <path id="h" d="M7 4v59M53 4v59M8 33h44"/>
+  <path id="i" d="M9 4v59"/>
+  <path id="b" d="M7 63V4h25c13 0 21 5 21 14s-8 14-21 14H7m25 0c16 0 24 6 24 15.5S47 63 32 63H7"/>
+  <path id="u" d="M7 4v33c0 17 8 26 23 26s24-9 24-26V4"/>
+  <path id="y" d="M4 4l25 32L54 4M29 36v27"/>
+  <path id="a" d="M4 63 28 5q4-4 8 0l25 58M14 44h36"/>
+  <path id="r" d="M7 63V4h25c15 0 24 7 24 19s-10 19-24 19H8m21 0 28 21"/>
+  <path id="bang" d="M10 4v37M10 63h.1"/>
+  <g id="top-word">
+    <use href="#s"/><use href="#h" x="67"/><use href="#i" x="143"/><use href="#b" x="176" class="letter-b"/><use href="#u" x="252"/><use href="#y" x="326"/><use href="#a" x="399"/>
+  </g>
+  <g id="bottom-word">
+    <use href="#r"/><use href="#u" x="77"/><use href="#s" x="151"/><use href="#h" x="224"/><use href="#bang" x="302"/>
+  </g>
+  <path id="gleam" d="M0-12q2 10 12 12-10 2-12 12Q-2 2-12 0-2-2 0-12Z"/>
+<style>
+.letter-b{stroke-width:calc(var(--letter-weight) - 3px)}
+#top{transform-origin:265px 82px;animation:top-in .63s .02s cubic-bezier(.2,.72,.24,1.26) both}
+#bottom{transform-origin:294px 183px;animation:lower-in .67s .13s cubic-bezier(.2,.73,.23,1.22) both}
+.logo-sparkle{transform-box:fill-box;transform-origin:center;animation:gleam 3.8s .7s ease-in-out infinite}
+@keyframes top-in{from{opacity:0;transform:translateY(-18px) rotate(-4deg) scale(.91)}}
+@keyframes lower-in{from{opacity:0;transform:translate(-16px,23px) rotate(4deg) scale(.88)}}
+@keyframes gleam{45%{transform:scale(1.1) rotate(3deg);opacity:.69}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</defs>
+<g transform="rotate(-5 310 145)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g id="top">
+    <g transform="translate(66 41) scale(1.04)">
+      <use href="#top-word" stroke="#633943" stroke-width="30" style="--letter-weight:30px" transform="translate(0 5)"/>
+      <use href="#top-word" stroke="#fff2ce" stroke-width="27" style="--letter-weight:27px"/>
+      <use href="#top-word" stroke="#57333c" stroke-width="21" style="--letter-weight:21px"/>
+      <use href="#top-word" stroke="url(#cream)" stroke-width="14" style="--letter-weight:14px"/>
+    </g>
+  </g>
+  <g id="bottom">
+    <g transform="translate(87 149) scale(1.44)">
+      <use href="#bottom-word" stroke="#633943" stroke-width="34" transform="translate(0 4)"/>
+      <use href="#bottom-word" stroke="#fff2d0" stroke-width="30"/>
+      <use href="#bottom-word" stroke="#57333c" stroke-width="24"/>
+      <use href="#bottom-word" stroke="url(#coral)" stroke-width="17"/>
+    </g>
+  </g>
+  <g id="dots" stroke="#743c46" stroke-width="2.3">
+    <g class="logo-sparkle"><use href="#gleam" x="585" y="113" fill="#ffe3a0"/></g>
+    <g class="logo-sparkle"><use href="#gleam" transform="translate(605 89) scale(.54)" fill="#fff6d7"/></g>
+    <g class="logo-sparkle"><use href="#gleam" transform="translate(62 164) scale(.72)" fill="#fff0c0"/></g>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+<defs>
+  <!-- The visible sky follows the roof line in title-scramble.webp. -->
+  <clipPath id="sky">
+    <path d="M0 0H768V0H733V21l-21 6v-9l-41 8v6l-31 15v26l-18 9v19l-15 12-5 68-9 19-13-11v-49l-23-10-3 14-14 7-3-40-14-23V76l-34-31q-20-32-93-15-82 15-85 77l-2 77-8-6-1-10q-18-8-42 1l-5 31v36l-10 7-12 13v12l-19 4-6 8v-30l-16-6-14 3v34l-16-5v-10l-16-6v9l-24-10v-10l-19-8v-44l-18-11-15 3v-21l-17-10-15 5v-13L0 130Z"/>
+  </clipPath>
+  <path id="puff" d="M0 33q10-5 18-5 6-11 21-11 10-16 25-16 19 0 27 17 18-5 28 6 13 0 27 9-35 10-92 6-26 2-54-6Z"/>
+  <path id="wisps" d="M0 22q18-4 37-8 13-3 29-2 16-2 24-10 10 2 15 8l24-1q16 1 26 6-14 8-42 9Q50 26 0 22Z"/>
+</defs>
+<style>
+.drift{animation:travel var(--duration) var(--delay) linear infinite}
+@keyframes travel{from{transform:translate(-230px,-41px)}to{transform:translate(930px,165px)}}
+@media(prefers-reduced-motion:reduce){.drift{animation:none;transform:translate(var(--still),0)}}
+</style>
+<g clip-path="url(#sky)">
+  <g class="drift" style="--duration:63s;--delay:-29s;--still:74px">
+    <g transform="translate(0 72) scale(.96)">
+      <use href="#puff" y="5" fill="#e8af93" opacity=".72"/><use href="#puff" fill="#fff0cc"/>
+      <path d="M26 34q32 0 53-9 32 16 64 7l4 2q-28 9-82 6Z" fill="#f5c4a1" opacity=".53"/>
+    </g>
+  </g>
+  <g class="drift" style="--duration:84s;--delay:-54s;--still:441px">
+    <g transform="translate(0 -13) scale(.74)">
+      <use href="#wisps" y="3" fill="#d9ae95" opacity=".48"/><use href="#wisps" fill="#fff4d4" opacity=".86"/>
+    </g>
+  </g>
+  <g class="drift" style="--duration:76s;--delay:-14s;--still:7px">
+    <g transform="translate(0 116) scale(1.13)">
+      <use href="#wisps" y="4" fill="#e6ad90" opacity=".69"/><use href="#wisps" fill="#fff3d6"/>
+    </g>
+  </g>
+  <g class="drift" style="--duration:65s;--delay:-49s;--still:559px">
+    <g transform="translate(0 -57) scale(.71)">
+      <use href="#puff" y="4" fill="#e8ae8d" opacity=".55"/><use href="#puff" fill="#fff2d0"/>
+    </g>
+  </g>
+</g>
+</svg>

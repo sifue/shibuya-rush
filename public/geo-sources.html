@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>渋谷コースの地理データ</title>
+<style>*{box-sizing:border-box}body{background:#141418;color:#f7f5eb;font:1rem/1.8 system-ui,sans-serif;max-width:45rem;margin:auto;padding:3rem 1.4rem}a{color:#ffd35e}h1,h2{line-height:1.35}h2{margin-top:2rem}</style>
+<main><a href="./">ゲームに戻る</a><h1>渋谷コースの地理データ</h1>
+<h2>渋谷駅から映画館まで</h2><p>出発点はJR渋谷駅ハチ公口前、スクランブル交差点に面した広場です。渋谷HUMAXシネマは宇田川町20-15のヒューマックスパビリオン渋谷公園通り4階。ゲームの待ち合わせ場所は建物前の歩道にあります。歩道と横断歩道をつないだゲーム内の中心線で、広場からの最短は約248メートルです。QFRONT左手のセンター街入口から入り、歩行者用のメイン通りは左右の店先から中央まで通れます。その先で、北へ折れて井の頭通り側から公園通りへ合流する分岐があります。旧西武A館・B館の間の井の頭通りでは、連絡橋の下の両側に歩道があり、横断歩道から通りを渡れます。神宮通りの反対側も経由できます。</p>
+<p><a href="https://humax-cinema.co.jp/shibuya/info">渋谷HUMAXシネマ公式アクセス</a> ／ <a href="https://www.city.shibuya.tokyo.jp/bunka/bunkazai/bunkazai/street.html">渋谷区の通り案内</a></p>
+<h2>建物・道路・起伏</h2>
+<p>国土交通省「3D都市モデル（Project PLATEAU）渋谷区（2025年度）」を加工して作成しました。建物はCityGMLの屋根外周と建物高さから283個の外形を抽出。道路モデルの交通領域を使い、車道・交差部と歩道を別々のポリゴンにしています。細い歩行者道、広場、歩道と横断歩道の接続はゲーム用に補っています。</p>
+<p>起伏は同じデータセットの地形モデルから取得しました。駅周辺の標高点を8メートル間隔で再サンプリングし、軽く平滑化してから補間しています。ハチ公口に対する映画館前の標高差はモデル上で約3.9メートルです。縁石、段差、歩道の横断勾配は簡略化しています。</p>
+<p><a href="https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025">渋谷区データセット</a> ／ <a href="https://www.mlit.go.jp/plateau/site-policy/">PLATEAU サイトポリシー</a></p>
+<h2>歩道のつながりと車の進行方向</h2>
+<p>© OpenStreetMap contributors。歩行者の通行範囲には地上にある歩道・歩行者専用道・横断歩道を使用しています。スクランブル交差点では5方向の横断を表現し、描画のため細分された線を接続しました。車は道路中心線と一方通行の情報から組んだ経路を左側通行で走ります。混雑・信号周期・歩行者と車の挙動はゲーム用の設定です。</p>
+<p>原点は北緯35.6592240度、東経139.7010234度。座標は東と南を正とするメートル表記です。経路データの nodes は座標、edges は両端の点番号と歩行者が動ける幅の目安です。</p>
+<p><a href="https://www.openstreetmap.org/copyright">OpenStreetMap 著作権表記</a> ／ <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+<p><a href="./walking-network.json" download>加工した徒歩経路（JSON、ODbL 1.0）</a> ／ <a href="./streets.js" download>加工した道路と地形（JavaScript、OSM由来部分はODbL 1.0）</a></p>
+</main></html>

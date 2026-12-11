@@ -1,0 +1,11 @@
+#arena::after {content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .11s;z-index:1}
+#arena.hurt::after {opacity:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(169,28,55,.62))}
+#arena.boosting::after {opacity:1;background:radial-gradient(ellipse at center,transparent 47%,rgba(147,250,246,.32)),repeating-conic-gradient(from 2deg at 50% 53%,transparent 0deg 12deg,rgba(220,255,253,.35) 12.05deg 12.2deg,transparent 12.3deg 29deg);mask-image:radial-gradient(ellipse at center,transparent 43%,black 93%)}
+@media (prefers-reduced-motion:reduce){#arena.boosting::after{background:radial-gradient(ellipse at center,transparent 68%,rgba(147,250,246,.23))}}
+#arena.boosting::after{
+ background:radial-gradient(ellipse at center,transparent 30%,#fbc37a5c 78%,#ffb364bd),repeating-conic-gradient(from 2deg at 50% 53%,transparent 0deg 10deg,#fff0acdc 10.15deg 10.55deg,transparent 11deg 23deg);
+ mask-image:radial-gradient(ellipse at center,transparent 31%,black 92%);
+ animation:dash-wake .21s ease-out both
+}
+@keyframes dash-wake{from{opacity:.18;transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){#arena.boosting::after{background:radial-gradient(ellipse at center,transparent 65%,#eaba8054);animation:none}}
